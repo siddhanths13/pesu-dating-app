@@ -1,12 +1,15 @@
-from flask import Flask, render_template, request, redirect, session, url_for, g, jsonify
+import os
 import sqlite3
 from pathlib import Path
+
+from flask import Flask, render_template, request, redirect, session, url_for, g, jsonify
+from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "dating.db"
 
 app = Flask(__name__, template_folder="app/templates", static_folder="app/static")
-app.secret_key = "dev-secret-change-me"
+app.secret_key = os.getenv("SECRET_KEY", "dev-secret-change-me")
 
 
 def get_db():
@@ -73,8 +76,7 @@ def init_db():
     db.close()
 
 
-if not DB_PATH.exists():
-    init_db()
+init_db()
 
 
 def current_user():
@@ -91,11 +93,21 @@ def login_required():
     return None
 
 
+@app.context_processor
+def inject_current_user():
+    return {"current_user": current_user()}
+
+
 @app.route("/")
 def index():
     if session.get("user_id"):
         return redirect(url_for("discover"))
-    return redirect(url_for("login"))
+    return render_template("home.html")
+
+
+@app.route("/healthz")
+def healthz():
+    return {"status": "ok"}
 
 
 @app.route("/register", methods=["GET", "POST"])
