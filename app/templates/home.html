@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}PES Dating - Meet PES students{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">For PES University students</p>
+    <h1>Meet people on campus with a simple, private dating app.</h1>
+    <p class="lead">Create a profile with your @pes.edu email, discover other students, match when you both like each other, and start chatting.</p>
+    <div class="hero-actions">
+      <a class="button" href="{{ url_for('register') }}">Create your profile</a>
+      <a class="button secondary" href="{{ url_for('login') }}">Login</a>
+    </div>
+  </div>
+  <div class="hero-card" aria-label="Sample profile card">
+    <div class="avatar">💫</div>
+    <h2>Find your campus vibe</h2>
+    <p><strong>Branch:</strong> CSE / ECE / BBA / Design</p>
+    <p><strong>Interests:</strong> coffee, fests, coding, music</p>
+    <div class="actions preview-actions">
+      <span>Pass</span>
+      <span>Like</span>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <article>
+    <h3>Verified campus community</h3>
+    <p>Signups are limited to @pes.edu addresses so the app stays focused on PES students.</p>
+  </article>
+  <article>
+    <h3>Swipe and match</h3>
+    <p>Like profiles you are interested in and only see a match when the feeling is mutual.</p>
+  </article>
+  <article>
+    <h3>Chat after matching</h3>
+    <p>Keep conversations inside the app until you are comfortable sharing more.</p>
+  </article>
+</section>
+{% endblock %}

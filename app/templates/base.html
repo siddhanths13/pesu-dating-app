@@ -3,17 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PES Dating</title>
+  <title>{% block title %}PES Dating{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-  <nav>
-    <h1>PES Dating</h1>
-    <div>
-      <a href="{{ url_for('discover') }}">Discover</a>
-      <a href="{{ url_for('matches') }}">Matches</a>
-      <a href="{{ url_for('profile') }}">Profile</a>
-      <a href="{{ url_for('logout') }}">Logout</a>
+  <nav class="site-nav">
+    <a class="brand" href="{{ url_for('index') }}">PES Dating</a>
+    <div class="nav-links">
+      {% if current_user %}
+        <a href="{{ url_for('discover') }}">Discover</a>
+        <a href="{{ url_for('matches') }}">Matches</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a class="nav-cta" href="{{ url_for('register') }}">Join</a>
+      {% endif %}
     </div>
   </nav>
   <main>{% block content %}{% endblock %}</main>
